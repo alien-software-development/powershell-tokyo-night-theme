@@ -19,6 +19,27 @@
 
 ---
 
+## 📥 Direct Download (Offline C# Installer)
+
+| Platform | File | Direct Download URL |
+| :--- | :--- | :--- |
+| **Windows 64-bit (`x64`)** | `TokyoNightSetup-x64.exe` | [Download x64](https://github.com/alien-software-development/powershell-tokyo-night-theme/releases/latest/download/TokyoNightSetup-x64.exe) (`https://github.com/alien-software-development/powershell-tokyo-night-theme/releases/latest/download/TokyoNightSetup-x64.exe`) |
+| **Windows 32-bit (`x86`)** | `TokyoNightSetup-x86.exe` | [Download x86](https://github.com/alien-software-development/powershell-tokyo-night-theme/releases/latest/download/TokyoNightSetup-x86.exe) (`https://github.com/alien-software-development/powershell-tokyo-night-theme/releases/latest/download/TokyoNightSetup-x86.exe`) |
+| **Checksums** | `SHA256SUMS.txt` | [Download SHA256SUMS.txt](https://github.com/alien-software-development/powershell-tokyo-night-theme/releases/latest/download/SHA256SUMS.txt) |
+| **All Releases** | Release Page | [github.com/.../releases/latest](https://github.com/alien-software-development/powershell-tokyo-night-theme/releases/latest) |
+
+Or download and auto-apply via PowerShell in one command:
+
+```powershell
+# 64-bit (x64)
+iwr https://github.com/alien-software-development/powershell-tokyo-night-theme/releases/latest/download/TokyoNightSetup-x64.exe -OutFile "$env:TEMP\TokyoNightSetup-x64.exe"; & "$env:TEMP\TokyoNightSetup-x64.exe" --install
+
+# 32-bit (x86)
+iwr https://github.com/alien-software-development/powershell-tokyo-night-theme/releases/latest/download/TokyoNightSetup-x86.exe -OutFile "$env:TEMP\TokyoNightSetup-x86.exe"; & "$env:TEMP\TokyoNightSetup-x86.exe" --install
+```
+
+---
+
 ## ✨ Overview
 
 Transform your bland blue or grey PowerShell terminal into a sleek, eye-pleasing **Tokyo Night** development environment with a single click.
