@@ -9,11 +9,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/alien-software-development/powershell-tokyo-night-theme/releases/latest"><img src="https://img.shields.io/github/v/release/alien-software-development/powershell-tokyo-night-theme?color=7AA2F7&label=Release" alt="Latest Release" /></a>
+  <a href="https://github.com/alien-software-development/powershell-tokyo-night-theme/actions"><img src="https://img.shields.io/github/actions/workflow/status/alien-software-development/powershell-tokyo-night-theme/ci-release.yml?label=CI" alt="CI Status" /></a>
   <a href="https://github.com/alien-software-development/powershell-tokyo-night-theme"><img src="https://img.shields.io/badge/PowerShell-5.1%20%7C%207%2B-blue?logo=powershell&logoColor=white" alt="PowerShell Version" /></a>
-  <a href="https://github.com/alien-software-development/powershell-tokyo-night-theme"><img src="https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white" alt="Platform" /></a>
+  <a href="https://github.com/alien-software-development/powershell-tokyo-night-theme"><img src="https://img.shields.io/badge/Windows-x64%20%7C%20x86-0078D6?logo=windows&logoColor=white" alt="Platform Architecture" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License" /></a>
   <a href="https://github.com/alien-software-development/powershell-tokyo-night-theme/stargazers"><img src="https://img.shields.io/github/stars/alien-software-development/powershell-tokyo-night-theme?style=flat&color=yellow" alt="Stars" /></a>
-  <a href="https://github.com/alien-software-development/powershell-tokyo-night-theme/issues"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome" /></a>
 </p>
 
 ---
@@ -39,6 +40,39 @@ This repository provides an automated, self-contained configuration installer th
 ---
 
 ## 🚀 Quick Start & Installation
+
+### Option 0: Offline C# WPF Installer (64-bit & 32-bit)
+
+Download the self-contained offline executable from [GitHub Releases](https://github.com/alien-software-development/powershell-tokyo-night-theme/releases/latest) (no .NET runtime download or Admin rights required):
+
+- **64-bit Windows:** [`TokyoNightSetup-x64.exe`](https://github.com/alien-software-development/powershell-tokyo-night-theme/releases/latest/download/TokyoNightSetup-x64.exe)
+- **32-bit Windows:** [`TokyoNightSetup-x86.exe`](https://github.com/alien-software-development/powershell-tokyo-night-theme/releases/latest/download/TokyoNightSetup-x86.exe)
+
+1. Run the installer and click **Install & Apply Theme** (automatically configures PowerShell profiles, `HKCU\Console`, Start Menu PowerShell `.lnk` shortcuts, and Windows Terminal).
+2. Built-in **Automatic Update** checks GitHub Releases for newer versions and lets you update in one click (or via `--update`).
+3. Re-run anytime from the Start Menu to manage or cleanly uninstall via **Windows Settings → Installed Apps** (all backups and shortcuts are restored).
+
+```powershell
+# Auto-install & apply theme via GUI
+.\dist\TokyoNightSetup-x64.exe --install
+
+# Silent headless install (no window)
+.\dist\TokyoNightSetup-x64.exe --install --silent
+
+# Check & apply latest GitHub Release silently
+.\dist\TokyoNightSetup-x64.exe --update
+
+# Silent uninstall & restore backups
+.\dist\TokyoNightSetup-x64.exe --uninstall --silent
+```
+
+To rebuild both 64-bit (`win-x64`) and 32-bit (`win-x86`) single-file installers from source (`.NET 10 SDK`):
+
+```powershell
+.\tools\Build-Release.ps1
+```
+
+---
 
 ### Option 1: One-Line Remote Install (Fastest)
 
@@ -109,11 +143,23 @@ This repository includes a built-in automated Git synchronization engine:
 
 ```text
 powershell-tokyo-night-theme/
+├── .github/
+│   ├── ISSUE_TEMPLATE/                # Bug report & feature request forms
+│   └── workflows/ci-release.yml       # Automated .NET 10 tests & Release publisher
 ├── assets/
+│   ├── app-icon.ico                   # Multi-size Tokyo Night application icon (16-256 px)
 │   └── banner.png                     # Header graphic
+├── installer/
+│   ├── TokyoNightInstaller.sln        # .NET 10 WPF solution
+│   ├── TokyoNightInstaller/           # Custom Tokyo Night C# WPF installer (x64 & x86)
+│   └── TokyoNightInstaller.Tests/     # xUnit test suite
+├── tools/
+│   ├── Build-Release.ps1              # Runs tests & builds x64 + x86 offline binaries
+│   └── Generate-AppIcon.ps1           # Multi-frame PNG-in-ICO generator
 ├── Apply-PowerShell-Theme.bat         # Single-file self-contained batch launcher
 ├── Apply-Theme.bat                    # Standard companion batch runner
 ├── Apply-Theme.ps1                    # Main PowerShell installer script
+├── CHANGELOG.md                       # Release history
 ├── LICENSE                            # MIT License
 └── README.md                          # Documentation
 ```

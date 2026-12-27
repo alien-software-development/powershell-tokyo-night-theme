@@ -1,0 +1,11 @@
+name: Feature Request
+description: Suggest a theme improvement or installer feature
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Describe your idea
+    validations:
+      required: true

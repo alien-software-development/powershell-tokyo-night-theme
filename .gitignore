@@ -1,6 +1,19 @@
-# Temporary files
+# Temporary & OS files
 *.tmp
 *.log
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# .NET / Visual Studio build outputs
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Published installer binaries (uploaded as GitHub Release assets)
+dist/
+
+# Local agent scratch
+.superpowers/
